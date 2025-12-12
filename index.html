@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Coherence-Point Principle: Geometry of Number-Theoretic Structures</title>
+
+<!-- Fonts: Noto Serif (Body), Noto Sans (Headings), Fira Code (Code), EB Garamond (Academic Serif) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Fira+Code:wght@400;500&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- MathJax Configuration -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    macros: {
+      Re: "\\operatorname{Re}",
+      Im: "\\operatorname{Im}",
+      Res: "\\operatorname{Res}",
+      Li: "\\operatorname{Li}",
+      li: "\\operatorname{li}",
+      rad: "\\operatorname{rad}",
+      E: "\\mathbb{E}",
+      Prob: "\\mathbb{P}",
+      C: "\\mathbb{C}",
+      R: "\\mathbb{R}",
+      Z: "\\mathbb{Z}",
+      N: "\\mathbb{N}",
+      MainMass: "\\mathrm{MainMass}",
+      ExcessMass: "\\mathrm{ExcessMass}",
+      Total: "\\mathrm{Total}",
+      Bad: "\\mathrm{Bad}"
+    },
+    tags: 'ams'
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+:root {
+  /* Design Tokens: Journal Grade */
+  --font-serif: "EB Garamond", "Noto Serif", "Times New Roman", serif;
+  --font-sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-code: "Fira Code", "Consolas", monospace;
+
+  /* Color Palette: Deep Academic */
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-accent: #002855;     /* Oxford Blue */
+  --color-link: #004085;
+  --color-theorem-bg: #fdfdfd;
+  --color-theorem-border: #002855;
+
+  /* Layout */
+  --spacing-section: 4.5rem;
+  --content-width: 760px;
+}
+
+/* Base Styles */
+body {
+  font-family: var(--font-serif);
+  line-height: 1.8;
+  color: var(--color-text);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  background-color: var(--color-bg);
+  text-align: justify;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word; /* Prevent horizontal scroll on long words */
+}
+
+/* Typography - Mobile Optimized */
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  color: #111;
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 {
+  font-weight: 700;
+  text-align: center;
+  /* Fluid typography: Scales smoothly between 1.6rem (mobile) and 2.4rem (desktop) */
+  font-size: clamp(1.6rem, 5vw, 2.4rem); 
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  /* Ensure title balance and prevent orphans */
+  text-wrap: balance; 
+  padding: 0 0.5rem;
+}
+
+h1 small {
+  display: block;
+  font-family: "EB Garamond", serif;
+  /* Fluid typography for subtitle */
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 400;
+  font-style: italic;
+  margin-top: 0.8rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.author {
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 3.5rem;
+  font-size: 0.95rem;
+  color: #444;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 2rem;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h2 {
+  font-weight: 700;
+  margin-top: var(--spacing-section);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  border-bottom: 1px solid #111;
+  padding-bottom: 0.4rem;
+  display: inline-block;
+  width: 100%;
+}
+
+p {
+  margin-bottom: 1.6rem;
+  text-indent: 1em;
+  font-size: 1.05rem;
+}
+
+/* Theorem Environments */
+.theorem, .lemma, .definition, .corollary, .remark {
+  margin: 2.5rem 0;
+  padding: 1.2rem 1.5rem;
+  background-color: var(--color-theorem-bg);
+  border-left: 3px solid var(--color-theorem-border);
+  border-radius: 2px;
+  position: relative;
+}
+
+/* Environment Specifics */
+.definition { 
+  border-left-color: #2e7d32; 
+  background-color: #f9fbf9; 
+}
+.remark { 
+  border-left-color: #546e7a; 
+  background-color: #f8f9fa;
+  font-size: 0.95rem;
+}
+.theorem, .lemma, .corollary { 
+  border-left-color: var(--color-accent); 
+}
+
+.theorem-title {
+  font-weight: 700;
+  font-family: var(--font-sans);
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #000;
+  font-size: 1rem;
+}
+
+.theorem-content {
+  font-style: normal;
+}
+
+/* MathJax Scroll & Style */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.8rem 0;
+  margin: 1rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Interactive Details */
+details {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 0;
+  background-color: #fff;
+  margin: 2.5rem 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+summary {
+  font-weight: 600;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+  background-color: #fcfcfc;
+  color: var(--color-accent);
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+summary::after {
+  content: "+"; 
+  margin-left: auto;
+  font-weight: 300;
+  font-size: 1.4rem;
+  color: #aaa;
+  line-height: 1;
+}
+
+details[open] summary {
+  border-bottom: 1px solid #eee;
+}
+details[open] summary::after {
+  content: "−";
+}
+
+.qed {
+  text-align: right;
+  margin-top: -1em;
+  margin-bottom: 4rem;
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+}
+.qed::after {
+  content: "Q.E.D. ■";
+  color: #444;
+  font-size: 1em;
+  margin-left: 0.5em;
+}
+
+/* References */
+h2#references {
+  font-size: 1.3rem;
+  border-bottom: none;
+  margin-bottom: 1rem;
+}
+
+.references-list {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding-left: 0;
+  list-style: none;
+  color: #333;
+}
+.references-list li {
+  margin-bottom: 1rem;
+  padding-left: 0; /* Reset for mobile default */
+}
+.references-list strong {
+  font-family: var(--font-sans);
+  color: var(--color-accent);
+  font-weight: 600;
+  display: inline-block; /* Helps with layout */
+}
+
+/* Footer */
+.nav-footer {
+  text-align: center;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid #eee;
+  margin-bottom: 3rem;
+}
+.btn-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: #555;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 0.8rem 2rem;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  background-color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+/* Mobile Specific Optimizations */
+@media (max-width: 600px) {
+  body {
+    padding: 2rem 1.25rem; /* Sufficient touch padding */
+    font-size: 17px; /* Optimal reading size for mobile */
+  }
+  
+  /* Ensuring title never looks broken on small screens */
+  h1 {
+    line-height: 1.2; 
+    word-break: normal; /* Prefer keeping words together */
+  }
+
+  .author {
+    width: 100%;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 3rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  /* Theorem box adjustment for narrow screens */
+  .theorem, .lemma, .definition, .corollary, .remark {
+    margin: 1.8rem 0;
+    padding: 1rem 1rem; /* Compact padding */
+    border-left-width: 3px;
+  }
+  
+  /* References: Stack vertically on mobile for readability */
+  .references-list li {
+    padding-left: 0;
+    text-indent: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  
+  /* Allow math to scroll horizontally fully edge-to-edge */
+  mjx-container[display="true"] {
+    margin: 1rem -1.25rem; /* Negative margin to pull to edge */
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    width: calc(100% + 2.5rem);
+    box-sizing: border-box;
+  }
+}
+
+/* Desktop Only tweaks */
+@media (min-width: 601px) {
+  .references-list li {
+    padding-left: 3.5rem;
+    text-indent: -3.5rem; /* Classic hanging indent for desktop */
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>The Coherence-Point Principle<br><small>Geometry of Number-Theoretic Structures</small></h1>
+<div class="author">GhostDrift Mathematical Institute</div>
+
+<p>
+This note proposes the "Coherence-Point Principle" as a unified framework for understanding multiplicative number-theoretic inequalities, particularly those sharing the structure of the ABC conjecture.
+When three distinct number-theoretic lenses—expected value, typical value, and arithmetic weight—align in the same direction for "almost all $n$", we define their intersection as a <strong>coherence point</strong>.
+From this perspective, the validity of complex inequalities emerges as a form of statistical necessity.
+</p>
+<p>
+The "Coherence-Point Principle" discussed here serves as the <strong>number-theoretic model for the "Principle of Coherence"</strong> employed throughout the GhostDrift theory.
+It describes the mechanism by which the synchronization of different phases (expectation, typicality, arithmetic structure) at a single point generates strong constraints (inequalities) on the entire system.
+</p>
+
+<h2>1. The Coherence Template and Definitions</h2>
+
+<p>
+To structure multiplicative inequalities, we introduce the following "Coherence Template".
+</p>
+
+<div class="definition">
+<span class="theorem-title">Definition 1.1 (Coherence Template).</span>
+<div class="theorem-content">
+Let $\Total(n)$ be a quantity dependent on an integer $n$. If $\Total(n)$ can be decomposed into a main term $\MainMass(n)$ and an excess term $\ExcessMass(n)$ such that
+$$ \Total(n) = \MainMass(n) + \ExcessMass(n), $$
+we call this structure a Coherence Template.
+<br><br>
+<strong>Example in the context of the ABC inequality:</strong>
+$$
+\begin{align}
+\Total(n) &= \log n \\
+\MainMass(n) &= R(n) = \log \rad(n) \\
+\ExcessMass(n) &= \delta(n) = \sum_{p|n} (\nu_p(n)-1)_+ \log p
+\end{align}
+$$
+Here, $\delta(n)$ represents the excess logarithmic weight derived from the squarefull part (where the exponent is 2 or more).
+</div>
+</div>
+
+<p>
+Such formulations based on $\rad(n)$ and $abc$-triples are well-organized in classical texts like Hardy–Wright [HW08, Ch. II], standard introductions to analytic and probabilistic number theory [Ten15, §I.1], and surveys on the ABC conjecture [Wal15].
+In this decomposition, we define a point where the balance between the main term and the excess term is statistically "coherent".
+</p>
+
+<div class="definition">
+<span class="theorem-title">Definition 1.2 (Coherence Point).</span>
+<div class="theorem-content">
+For a parameter $X$, an increasing function $f(X)$ with respect to $X$, and constants $c, \varepsilon > 0$, an integer $n \le X$ is a <strong>Coherence Point</strong> if it simultaneously satisfies the following two conditions:
+$$
+\begin{cases}
+\ExcessMass(n) \le \frac{\varepsilon}{2} \cdot f(X) & (\text{Suppression of Excess}) \\
+\MainMass(n) \ge c \cdot f(X) & (\text{Dominance of Main Mass})
+\end{cases}
+$$
+In the case of ABC, it is natural to adopt $f(X) = \log \log X$ as the scaling function.
+</div>
+</div>
+
+<div class="remark">
+  <span class="theorem-title">Convention 1.3 (Notation for Mean and Density).</span>
+  <div class="theorem-content">
+    In this note, we use the uniform distribution on the finite set $\{1,\dots,X\}$ for $X \ge 1$.
+    For a bounded function $F:\mathbb{N}\to\mathbb{R}$, we write
+    $$ 
+      \E_{n\le X}[F(n)] 
+      := \frac{1}{X}\sum_{1\le n\le X} F(n).
+    $$
+    <br>
+    The (natural) density of a subset $A\subset\mathbb{N}$ is defined by
+    $$
+      d(A)
+      := \lim_{X\to\infty}\frac{1}{X}\#\{n\le X : n\in A\},
+    $$
+    provided the limit exists. Expressions like "density 1" or "density 0" in the text refer to this density $d(\cdot)$.<br><br>
+    The treatment of such natural densities appears in classical papers [Dro89] and, more recently, in studies combining model theory/SMT with natural density [ToZ25], as well as recent research precisely evaluating the natural density of various arithmetic sets [LuoRen23, Tro21].
+  </div>
+</div>
+
+<div class="remark">
+  <span class="theorem-title">Note 1.4 (Scale Conventions for $X$ and $n$).</span>
+  <div class="theorem-content">
+    We consider the situation where the upper bound parameter $X$ is fixed and $1\le n\le X$ varies.
+    Regarding the scaling function $f(X)$, we adopt the following conventions:
+    <ul>
+      <li>
+        $f$ is monotonically increasing, and if $n\le X$, then $f(n)\le f(X)$.
+      </li>
+      <li>
+        Notations like "$\ExcessMass(n)\le (\varepsilon/2) f(n)$" or "$\MainMass(n)\ge c\,f(n)$" are technically shorthand. They imply that for $n\le X$ and sufficiently large $X$,
+        $$
+          \ExcessMass(n)\le (\varepsilon/2) f(X),\qquad
+          \MainMass(n)\ge c\,f(X)
+        $$
+        holds, evaluated at the scale $X\asymp n$.
+      </li>
+    </ul>
+    If necessary, one can fully formalize the above notation by choosing $X=X(n)$ at a comparable scale to $n$ for each $n$ and reading $f(n)$ as $f\bigl(X(n)\bigr)$.
+    This type of "shorthand for $X\asymp n$" appears as standard notation in probabilistic number theory literature [Kow21, §2].
+  </div>
+</div>
+
+<h2>2. The Coherence-Point Principle</h2>
+
+<p>
+Under this setting, the following general principle holds. This abstracts number-theoretic phenomena from the viewpoint of "coherence".
+</p>
+
+<div class="theorem">
+<span class="theorem-title">Theorem 2.1 (Coherence-Point Principle).</span>
+<div class="theorem-content">
+  Consider the asymptotic limit $X \to \infty$. Let $f(X)$ be an increasing function of $X$ such that $f(X)\to\infty$ as $X\to\infty$.
+  Assume that $\ExcessMass, \MainMass:\mathbb{N}\to[0,\infty)$ constitute a coherence template
+  $$ \Total(n)=\MainMass(n)+\ExcessMass(n). $$
+  <br>
+  Suppose the following two conditions hold:
+  <ul>
+    <li>
+      <strong>(A) ExcessMass Axis (Uniform Boundedness of Expectation):</strong>
+      There exist constants $C_0>0$ and $X_0\ge 1$ such that
+      $$
+        \E_{n\le X}\bigl[\ExcessMass(n)\bigr]
+        \le C_0
+      $$
+      holds for all $X\ge X_0$.
+    </li>
+    <li>
+      <strong>(B) MainMass Axis (Lower Bound with Density 1):</strong>
+      There exist constants $c>0$ and $X_1\ge 1$ such that
+      $$
+        \MainMass(n)\ \ge\ c\,f(X)
+      $$
+      holds on a subset of $n\le X$ of density 1 for all sufficiently large $X$.
+      (That is, the density of the exceptional set is 0.)
+    </li>
+  </ul>
+  Then, for any $\varepsilon>0$, the density of the set of $n\le X$ that are not "coherence points" is 0.
+  That is, there exists a set $S_\varepsilon\subset\mathbb{N}$ of density 1 such that for all $n\in S_\varepsilon$,
+  $$
+    \ExcessMass(n) \le \frac{\varepsilon}{2}\,f(n),\qquad
+    \MainMass(n) \ge c\,f(n)
+  $$
+  hold simultaneously.<br><br>
+  In particular, on the same set $S_\varepsilon$,
+  $$
+    \Total(n)
+    \le \Bigl(1+\varepsilon'\Bigr)\MainMass(n)
+  $$
+  holds, where $\varepsilon' = \varepsilon/(2c)$.
+</div>
+</div>
+<p>
+The structure of extracting "typical points" from uniform boundedness of expectation and a density-1 lower bound follows a pattern very similar to standard frameworks in probabilistic number theory [Ten15, Kow21, Sch07], such as Erdős–Kac type results and Turán–Kubilius type inequalities.
+</p>
+
+<div class="remark">
+  <span class="theorem-title">Proof.</span>
+  <div class="theorem-content">
+    <p>
+      Fix $\varepsilon>0$. For each $X\ge 1$, define the set of points violating the "excess term condition" as
+      $$
+        B_\varepsilon^{(\mathrm{ex})}(X)
+        :=
+        \bigl\{1\le n\le X : \ExcessMass(n) > (\varepsilon/2)\,f(X)\bigr\}.
+      $$
+      Applying Markov's inequality under the notation of Convention 1.3 yields
+      $$
+        \frac{\#B_\varepsilon^{(\mathrm{ex})}(X)}{X}
+        \le \frac{2}{\varepsilon f(X)}\,
+            \E_{n\le X}\bigl[\ExcessMass(n)\bigr]
+        \le \frac{2C_0}{\varepsilon f(X)}.
+      $$
+      By the assumption $f(X)\to\infty$ and (A), the right-hand side converges to 0 as $X\to\infty$. Thus, the density of $B_\varepsilon^{(\mathrm{ex})}(X)$ is 0.
+      This procedure of deriving density 0 from uniform boundedness plus Markov's inequality is analogous to typical "almost all" type arguments based on mean value theorems [Ten15, §II.1].
+    </p>
+
+    <p>
+      Similarly, let the set of points violating the main term condition be
+      $$
+        B^{(\mathrm{main})}(X)
+        :=
+        \bigl\{1\le n\le X : \MainMass(n) < c\,f(X)\bigr\}.
+      $$
+      Assumption (B) can be restated as
+      $$
+        \lim_{X\to\infty}
+        \frac{\#B^{(\mathrm{main})}(X)}{X} = 0.
+      $$
+      That is, the "points violating the main term condition" also have density 0.
+    </p>
+
+    <p>
+      Now, define the set of "non-coherence points" at scale $X$ as
+      $$
+        \Bad_\varepsilon(X)
+        :=
+        B_\varepsilon^{(\mathrm{ex})}(X)\ \cup\ B^{(\mathrm{main})}(X).
+      $$
+      Then,
+      $$
+        \frac{\#\Bad_\varepsilon(X)}{X}
+        \le
+        \frac{\#B_\varepsilon^{(\mathrm{ex})}(X)}{X}
+        + \frac{\#B^{(\mathrm{main})}(X)}{X}
+      $$
+      always holds. Since both terms on the right-hand side converge to 0 as $X\to\infty$,
+      $$
+        \lim_{X\to\infty}\frac{\#\Bad_\varepsilon(X)}{X} = 0.
+      $$
+      This is exactly a restatement of the first claim of Theorem 2.1: "for any $\varepsilon>0$, the density of the set of $n\le X$ that are not coherence points is 0."
+    </p>
+
+    <p>
+      The latter statement, "That is, there exists a set $S_\varepsilon\subset\mathbb{N}$ of density 1 such that...", is a shorthand interpretation of this fact at the scale $X\asymp n$, restated in the language of "coherence points" from Definition 1.2. (Strictly speaking, this can be formalized by choosing $X=X(n)$ at a comparable scale for each $n$. See also Note 1.4 regarding this point.)
+      This completes the proof of the theorem.
+    </p>
+  </div>
+</div>
+
+<h2>3. Three Axes of Coherence</h2>
+
+<p>
+This principle is supported by the intersection of three independent number-theoretic phenomena (axes). We unravel this structure using the ABC inequality as an example.
+</p>
+
+<div class="lemma">
+<span class="theorem-title">Axis I: Finite Expectation of ExcessMass (Probabilistic Axis).</span>
+<div class="theorem-content">
+The excess term $\delta(n)$ is very small on average. As $X\to\infty$,
+$$ \E_{n\le X}\bigl[\delta(n)\bigr] = \sum_{p}\frac{\log p}{p(p-1)}\ +\ o(1) < \infty. $$
+This suggests that numbers containing squarefull parts are statistically rare.
+Regarding the average distribution of squarefull (powerful) numbers and their distribution along arithmetic progressions, the series of studies by Chan [Chan14 et al.] and applications to powerful numbers assuming the ABC conjecture [Cro20] provide detailed insights. Furthermore, recent results giving ergodic theorems along squarefree and squarefull numbers [LiYi25] complement the $\ExcessMass$ axis of this paper from a measure-theoretic perspective.
+Additionally, recent results on the distribution of $\omega(n)$ over $h$-free / $h$-full numbers [DKL24] provide a technical foundation for more precisely measuring "rare deviations" of $\ExcessMass$.
+</div>
+</div>
+
+<div class="lemma">
+<span class="theorem-title">Axis II: Typical Lower Bound of MainMass (Normal Order Axis).</span>
+<div class="theorem-content">
+The main term $R(n)$ is sufficiently large for almost all $n$.
+By the Hardy–Ramanujan theorem, for almost all $n$,
+$$ R(n) \ge \frac{1}{2}\log\log n $$
+holds. This is a manifestation of the "Normal Order" phenomenon on the MainMass side.
+The classical theorem by Hardy–Ramanujan [HR17, HW08, Ch. XXII] stating that the normal order of $\omega(n)$ is $\log\log n$ is the very skeleton of this lemma. For more modern introductions, one can refer to variants by Murty [Mur20] and recent results showing that the normal order of $\omega(n)$ remains $\log\log n$ even when restricted to $h$-free / $h$-full numbers [DKL24]. We also cite [Kow21] as a systematic introduction to probabilistic number theory as a whole.
+</div>
+</div>
+
+<div class="lemma">
+<span class="theorem-title">Axis III: Arithmetic Lifting (Arithmetic Axis).</span>
+<div class="theorem-content">
+  Consider a property $\mathcal{P}(c)$ concerning an integer $c$.
+  Let
+  $$
+    \mathbf{1}_{\mathcal{P}}(c)
+    :=
+    \begin{cases}
+      1 & (\text{if }\mathcal{P}(c)\text{ holds})\\
+      0 & (\text{otherwise})
+    \end{cases}.
+  $$
+  On the set of coprime triples
+  $$
+    \mathcal{T}(X)
+    := \bigl\{(a,b,c)\in\mathbb{N}^3 :
+      a+b=c,\ (a,b,c)=1,\ c\le X
+    \bigr\},
+  $$
+  we introduce the following $\varphi$-weighted probability measure:
+  $$
+    \mu_X(A)
+    := \frac{1}{\sum_{c\le X}\varphi(c)}
+       \sum_{\substack{c\le X\\(a,b,c)=1\\a+b=c}}
+         \mathbf{1}_A(a,b,c),
+  $$
+  where $A\subset\mathcal{T}(X)$.
+  Then $\mu_X$ can be essentially identified with the $\varphi$-weighted average regarding $c$:
+  $$
+    \nu_X(B)
+    := \frac{1}{\sum_{c\le X}\varphi(c)}
+       \sum_{c\le X}\varphi(c)\,\mathbf{1}_B(c).
+  $$
+  <br>
+  If
+  $$
+    \lim_{X\to\infty}
+    \nu_X\bigl(\{c\le X : \mathcal{P}(c)\}\bigr) = 1
+  $$
+  holds (i.e., $\mathcal{P}(c)$ holds with $\varphi$-weighted density 1), then
+  $$
+    \lim_{X\to\infty}
+    \mu_X\bigl(\{(a,b,c)\in\mathcal{T}(X) : \mathcal{P}(c)\}\bigr) = 1
+  $$
+  also holds.<br><br>
+  Therefore, if coherence for a single $c$ (e.g., coherence conditions regarding $\MainMass(c)$ or $\ExcessMass(c)$) holds with $\varphi$-weighted density 1, it naturally lifts to a set of $\varphi$-weighted density 1 of coprime triples $(a,b,c)$.
+  The typical distribution behavior regarding $abc$-triples and $\rad(abc)$ (e.g., questions of how small/large $\rad(abc)$ is for most $c$) is organized in detail in surveys on the ABC conjecture [Wal15] and applications based on explicit versions [KNS19]. Applications to powerful numbers [Cro20] serve as examples emphasizing the role of the "excess term" derived from squarefull parts.
+  On the other hand, viewing the framework of probability measures based on $\varphi$-weighted averages more logically/model-theoretically aligns well with recent research connecting natural density and spectral properties [ToZ25].
+</div>
+</div>
+<p>
+  The proof follows by observing that the sum over $\mathcal{T}(X)$ contains $\varphi(c)$ terms for each $c$, making the two averages identically equal.
+</p>
+
+<div class="remark">
+<span class="theorem-title">Note (Coherence Point as Intersection of Three Axes).</span>
+<div class="theorem-content">
+When the ExcessMass (Expectation) Axis, MainMass (Normal Order) Axis, and Arithmetic Lifting Axis intersect at a single point, that intersection is a "Coherence Point", where $\Total$ is constrained within $(1+\varepsilon)$ times $\MainMass$. It is this structural necessity that supports the validity of the ABC inequality at density 1.
+</div>
+</div>
+
+<h2>4. Incoherent Regions as Exceptional Sets</h2>
+
+<p>
+From the perspective of this principle, the "exceptional set $E(X)$" which could potentially contain counterexamples to the conjecture is redefined as the region where coherence conditions break down.
+</p>
+
+<details>
+<summary>Details: Structure of Incoherent Regions</summary>
+<div style="padding: 1.5rem;">
+<p>
+The exceptional set $E(X)$ decomposes as follows:
+$$ E(X) \subseteq \{ n : \delta(n) \text{ is excessive} \} \cup \{ n : R(n) \text{ is deficient} \}. $$
+<strong>Candidates for counterexamples to the conjecture are reinterpreted as "Incoherent Regions" (where coherence conditions are broken).</strong>
+The path to a complete theoretical construction (e.g., a full proof of the ABC conjecture) reduces to the problem of reducing the size of this incoherent region from merely "density 0" to a truly exceptional scale (e.g., $O(X/\log^A X)$ or smaller).
+</p>
+<p>
+Future prospects include strengthening evaluations of exceptional sets for the normal order of $\log\rad(n)$ and refining sieve method evaluations for large squarefull parts. These are all attempts to quantify "how few points fall outside the coherence sphere".
+Attempts to precisely evaluate the "natural density of integers satisfying specific arithmetic conditions" have been actively progressing in recent years, such as density evaluations for inequalities of the form $\sigma(kn+r_1)\ge\sigma(kn+r_2)$ [LR23] and research dealing with the proportion of non-representable integers related to generalized Fibonacci sequences [Tro21].
+</p>
+</div>
+</details>
+
+<div class="qed"></div>
+
+<h2 id="references">References</h2>
+<ul class="references-list">
+  <li><strong>[HW08]</strong> G. H. Hardy and E. M. Wright, <em>An Introduction to the Theory of Numbers</em>, 6th ed., Oxford University Press, 2008.</li>
+  <li><strong>[Ten15]</strong> G. Tenenbaum, <em>Introduction to Analytic and Probabilistic Number Theory</em>, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.</li>
+  <li><strong>[Kow21]</strong> E. Kowalski, <em>An Introduction to Probabilistic Number Theory</em>, Cambridge Studies in Advanced Mathematics 196, Cambridge University Press, 2021.</li>
+  <li><strong>[Wal15]</strong> M. Waldschmidt, "On the abc conjecture and some of its consequences", in <em>Mathematics without Boundaries</em>, Springer, 2014, pp. 567–604.</li>
+  <li><strong>[KNS19]</strong> C. C. Kwok, M. Nair, and T. N. Shorey, "Explicit abc-conjecture and its applications", <em>Hardy-Ramanujan Journal</em> 41 (2019), 1-13.</li>
+  <li><strong>[Chan14]</strong> T. H. Chan, "Squarefull numbers in arithmetic progression II", <em>Journal of Number Theory</em> 137 (2014), 79-102.</li>
+  <li><strong>[Cro20]</strong> CrowdMath, "Applications of the abc conjecture to powerful numbers", arXiv:2005.07321, 2020.</li>
+  <li><strong>[LiYi25]</strong> H. Li, B. Wang, C. Wang, and S. Yi, "Some ergodic theorems over squarefree numbers and squarefull numbers", <em>Acta Arithmetica</em> 221 (2025), 1-28.</li>
+  <li><strong>[DKL24]</strong> L. Das, Y. Kuo, and Y.-R. Liu, "Distribution of $\omega(n)$ over $h$-free and $h$-full numbers", arXiv:2409.10430, 2024.</li>
+  <li><strong>[HR17]</strong> G. H. Hardy and S. Ramanujan, "The normal number of prime factors of a number $n$", <em>Quarterly Journal of Mathematics</em> 48 (1917), 76-92.</li>
+  <li><strong>[Mur20]</strong> M. R. Murty, "The normal number of prime factors of a number $n$ (after Hardy and Ramanujan)", in <em>The Hardy-Ramanujan Journal</em>, 2020.</li>
+  <li><strong>[Dro89]</strong> V. Drobot, "On the natural density of the set of positive integers $n$ for which $2^n + k$ is a prime", <em>International Journal of Mathematics and Mathematical Sciences</em> 12 (1989), 797-800.</li>
+  <li><strong>[ToZ25]</strong> G. V. Toledo and Y. Zohar, "Number Theory Combination: Natural Density and SMT", in <em>FroCoS 2025</em>, LNCS, Springer.</li>
+  <li><strong>[LR23]</strong> Y. Luo and Z. Ren, "The estimate on the natural density of integers $n$ for which $\sigma(kn+r_1) \ge \sigma(kn+r_2)$", arXiv:2311.00295, 2023.</li>
+  <li><strong>[Tro21]</strong> P. Trojovský, "On the Natural Density of Sets Related to Generalized Fibonacci Numbers of Order $r$", <em>Axioms</em> 10 (2021), 266.</li>
+  <li><strong>[Sch07]</strong> W. Schwarz, "Some highlights from the history of probabilistic number theory", in <em>Probabilistic Number Theory and Limit Theorems</em>, Advanced Studies in Pure Mathematics 49, 2007.</li>
+</ul>
+
+<div class="nav-footer">
+    <a href="https://ghostdrifttheory.github.io/" class="btn-home">
+        <span>←</span> Back to GhostDrift Home
+    </a>
+</div>
+
+</body>
+</html>
